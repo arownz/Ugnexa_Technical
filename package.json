@@ -1,0 +1,40 @@
+{
+  "name": "junior-fullstack-assessment",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "setup:check": "node --import tsx setup/check.ts",
+    "setup:web": "vite --config setup/vite.config.ts",
+    "setup:build": "vite build --config setup/vite.config.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "5.2.1",
+    "mongoose": "9.10.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/supertest": "7.2.1",
+    "jsdom": "26.1.0",
+    "mongodb-memory-server": "10.4.3",
+    "supertest": "7.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "6.4.3",
+    "vitest": "3.2.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  }
+}
