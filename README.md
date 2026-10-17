@@ -1,27 +1,47 @@
-# Prepare your computer before the exam
+# Junior full stack assessment Set A
 
-Hi, please use these steps to get your computer ready before the exam. This kit contains only software and computer checks, with no exam questions or answers. HR will send your exam files later. — Jov
+Hi, this is the starter for your coding tasks. Some parts are deliberately unfinished; the coding paper explains what to complete. Please submit what you finish and tell me about anything you couldn’t complete. — Jov
 
-1. Install Node.js 24 from https://nodejs.org and a code editor. If Node is already installed, check `node --version` (must start with v24).
-2. Right-click the ZIP and extract it. Open the inner Setup_Only folder in the editor. The terminal must be in the folder containing package.json.
-3. Run these one at a time:
+HR will send this project after collecting your written answers. Please wait for the coding timer before editing the tasks.
+
+Prepare your computer before exam day with the separate setup kit. When HR releases this starter, stop the setup preview. Extract the starter and copy everything INSIDE its inner Set_A_Starter folder into your prepared Setup_Only folder. Replace duplicate files and keep node_modules. Do not copy the enclosing starter folder itself.
+
+In that prepared folder, run:
 
 ```sh
-npm ci
-npm run setup:check
-npm run setup:build
-npm run setup:web
+npm run typecheck
+npm run build
+npm run preflight
 ```
 
-4. Open http://127.0.0.1:5173. It should say “Computer setup is ready”. Send HR screenshots of that page, SETUP CHECK PASSED, and the successful build. Screenshots are a setup receipt, not an exam score.
-5. Press Ctrl+C in the terminal to stop the preview. Keep this folder and its node_modules folder. Wait for HR to release the exam files.
+Tell HR when these pass. Do not edit task code until HR starts the coding timer. The handover check is outside assessed time. If a check fails, send HR the command and error; HR will pass the error to me so we can help. If a fresh installation is needed, npm ci installs the exact locked dependencies. Do not use assessed time for setup repair.
 
-Use a Windows, macOS, or Linux computer that supports Node 24 and MongoDB 7.0.24 (AVX required on x64). First setup needs internet and downloads a temporary MongoDB binary. No database account, cloud database, API key, personal password, or production information is needed. Do not put secrets into screenshots. If a step fails, send HR the command and exact error. HR will pass the error to me so we can help. Please let us sort out setup problems before starting your timed exam.
+This starter uses the same dependencies as the setup kit. A temporary local MongoDB 7.0.24 database is used; no database account or production credentials are needed. Restarting the API resets its example records.
 
-## When HR releases the coding starter
+During coding:
 
-Stop the setup preview. Extract the assigned starter ZIP. Open its inner Set_A_Starter, Set_B_Starter, or Set_C_Starter folder. Copy all files and folders INSIDE it into the prepared Setup_Only folder; replace duplicate files. Do not copy the enclosing starter folder itself. Keep node_modules. The starter uses the same dependencies.
+```sh
+npm run dev:web
+```
 
-In the prepared folder, run npm run typecheck, npm run build, and npm run preflight. Do not edit the tasks yet. Tell HR when these checks pass. This short handover is outside the 60 coding minutes. If setup still fails, tell HR; do not silently use exam time to fix it.
+Open http://127.0.0.1:5173. Use the preview menu for loading, error, and empty states.
+In another terminal, `npm run dev:api` serves the API at http://127.0.0.1:3001/api/tasks and seeds fresh example data. Stop it with Ctrl+C. Each restart resets the temporary database.
+API requests use `Authorization: Bearer exam-a` for organization A, `exam-b` for B, and `exam-denied` for a viewer without permission. These fixed mock sessions are for the isolated exercise only.
 
-The exam commands now appear in the starter README. The setup commands are replaced. After submission, remove setup, setup-output, node_modules, and dist from the ZIP you hand in. Retain all exam source, tests, scripts, and package files.
+Run `npm test` to execute tests. Two tests start as TODO; replace both with executable tests. A green run with TODOs does not mean the assignment is complete. The API initially returns 501; that is expected until the handler is implemented.
+
+## Files to complete
+
+- `src/frontend/filterItems.ts`: type contract and filter function.
+- `src/frontend/TaskList.tsx`: the React component.
+- `src/backend/model.ts`: Task schema.
+- `src/backend/handler.ts`: read endpoint.
+- `tests/filter.test.ts` and `tests/api.test.ts`: required tests.
+
+The type definitions are supplied to save setup time,. Credit for TypeScript depends on using and explaining them correctly, not merely retaining starter text. Do not change access.ts, app.ts, helpers.ts or package configuration to bypass a requirement. If a supplied helper fails, let HR know before spending your coding time on it.
+The frontend uses supplied props; wiring the API into the frontend is outside scope. The read route is already mounted.
+
+## Submission
+
+Submit the completed project without node_modules, dist, setup, or setup-output, your written answers, and a short note listing tests run and incomplete work. Work only in your assigned set.
+The 90 minutes are 20 minutes knowledge, 60 minutes coding, and 10 minutes written explanations. See the supplied candidate paper for full requirements and tool rules.

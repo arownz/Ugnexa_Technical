@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "setup:check": "node --import tsx setup/check.ts",
-    "setup:web": "vite --config setup/vite.config.ts",
-    "setup:build": "vite build --config setup/vite.config.ts"
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "test": "vitest run",
+    "preflight": "node --import tsx scripts/preflight.ts",
+    "dev:web": "vite",
+    "dev:api": "node --import tsx scripts/api.ts"
   },
   "keywords": [],
   "author": "",
